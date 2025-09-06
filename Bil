@@ -1,0 +1,40 @@
+# SafeWay — Démo PWA (installable iPhone/Android)
+Cette version fonctionne **tout de suite** : ouvre `index.html` dans ton navigateur mobile (donne l’accès à la localisation).
+Tu peux aussi l’**installer** sur l’écran d’accueil (PWA) en appuyant sur le bouton *Installer*.
+
+## Fonctionnalités incluses
+- Bouton **SOS** : crée une alerte locale (stockée dans le navigateur) visible sur la carte durant **6 h**.
+- **Carte** (OpenStreetMap/Leaflet) avec filtres et couleurs selon l’âge de l’alerte.
+- Bouton **Appeler 112**.
+- **Partager ma position** (Web Share API / lien Google Maps).
+- **PWA** : fonctionne hors-ligne pour l’interface (les tuiles carte nécessitent Internet).
+
+> ⚠️ Cette démo **n’envoie pas** encore d’alertes à d’autres utilisatrices (pas de backend). C’est voulu pour te permettre de tester **maintenant**.
+> Ensuite, tu pourras activer un **backend cloud** (Firebase).
+
+## Activer un backend (optionnel, recommandé pour réel usage)
+1. Crée un projet **Firebase** → active **Auth par téléphone**, **Firestore**, **Cloud Messaging**.
+2. Ajoute un fichier `config.js` avec ta configuration Firebase (voir console Firebase).
+3. Remplace le stockage local par des écritures/lectures Firestore (+ règles de sécurité).
+4. Ajoute une **Cloud Function** qui envoie des **notifications push** aux utilisatrices proches (via FCM).
+
+## Installation locale
+- Ouvre `index.html` sur ton téléphone (iOS/Android). Autorise la localisation.
+- Clique *Installer* (ou “Ajouter à l’écran d’accueil”).
+
+## Confidentialité
+- Cette démo ne collecte **aucune donnée personnelle**. Les alertes sont stockées localement et expirent après 6 h.
+- Ne remplace pas les services d’urgence. Compose le **112** en cas de danger.
+
+## Structure
+- `index.html` — interface
+- `styles.css` — styles
+- `app.js` — logique (démo locale)
+- `sw.js` — service worker (PWA)
+- `manifest.webmanifest` — manifest PWA
+- `icons/` — icônes
+
+## Prochaines étapes (cloud)
+- Auth SMS (OTP), géo-index (geohash), règles Firestore, rate-limiting.
+- Expiration auto des alertes (Cloud Functions).
+- Notifications push FCM par rayon.
